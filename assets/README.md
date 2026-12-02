@@ -1,28 +1,29 @@
 # Assets
 
-This folder is reserved for future public-safe visual assets for the KeepItTechie homelab repo.
+This folder is for reviewed public-safe screenshots, thumbnails, mockups, and supporting visuals. Generated architecture diagrams and their editable sources live in the [diagrams folder](../diagrams/README.md).
 
-No real screenshots or dashboard images are included yet. Any future image added here should pass the screenshot and visual review checklist before commit.
-
-## Planned Folders
+## Asset Types
 
 | Folder | Purpose |
 |---|---|
-| `assets/diagrams/` | Exported public-safe diagrams |
-| `assets/screenshots/` | Reviewed screenshots or demo screenshots |
-| `assets/thumbnails/` | GitHub or social preview images |
-| `assets/mockups/` | Recreated UI mockups and fake-data visuals |
+| `assets/screenshots/` | Reviewed product or demo screenshots |
+| `assets/thumbnails/` | GitHub, social, and video preview images |
+| `assets/mockups/` | Recreated interfaces that use fake data |
 
-## Rules Before Adding Images
+Folders may be added when the first reviewed asset needs them; empty placeholders are unnecessary.
 
-- Review the image at full size.
-- Confirm there are no real IP addresses, private domains, usernames, emails, secrets, tunnel IDs, or private data.
-- Prefer fake/demo data over live dashboard captures.
-- Crop or blur anything that is not needed for the teaching point.
-- Link the visual to the relevant doc so it has context.
+## Before Adding an Image
+
+- Review it at full size, including browser chrome and background windows.
+- Remove live addresses, private domains, usernames, emails, secrets, IDs, and personal data.
+- Prefer fake or demo data over a live dashboard capture.
+- Crop to the teaching point and provide useful alt text where it is embedded.
+- Link the asset from a relevant page so readers understand why it exists.
 
 ## Related Docs
 
+- [Diagram Index](../diagrams/README.md)
+- [Documentation Style Guide](../docs/documentation-style-guide.md)
 - [Visual Assets Guide](../docs/visual-assets-guide.md)
 - [Screenshot Policy](../docs/screenshots-policy.md)
-- [Pre-Publish Review Checklist](../docs/pre-publish-review.md)
+- [Pre-Publish Review](../docs/pre-publish-review.md)

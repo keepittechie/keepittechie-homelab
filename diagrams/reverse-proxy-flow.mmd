@@ -1,0 +1,27 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, ui-sans-serif, system-ui","fontSize":"16px","lineColor":"#64748B"},"flowchart":{"curve":"basis","nodeSpacing":34,"rankSpacing":50}}}%%
+graph LR
+    Private["Trusted client"] --> DNS["Internal DNS"]
+    DNS --> Proxy["NGINX reverse proxy"]
+    Proxy --> TLS["TLS + service routing"]
+    TLS --> PrivateApps["Private applications"]
+    TLS --> SharedApps["Approved shared applications"]
+    Internet["Internet visitor"] --> Tunnel["Cloudflare Tunnel"]
+    Tunnel --> Policy["Public access policy"]
+    Policy --> Proxy
+    PrivateApps -. "never public" .-> Boundary["Private network boundary"]
+
+    class Private client
+    class DNS,Proxy,TLS network
+    class PrivateApps private
+    class SharedApps shared
+    class Internet,Tunnel edge
+    class Policy policy
+    class Boundary boundary
+
+    classDef client fill:#F8FAFC,stroke:#64748B,color:#0F172A,stroke-width:2px
+    classDef network fill:#EFF6FF,stroke:#2563EB,color:#1E3A8A,stroke-width:2px
+    classDef private fill:#F5F3FF,stroke:#7C3AED,color:#4C1D95,stroke-width:2px
+    classDef shared fill:#ECFDF5,stroke:#059669,color:#064E3B,stroke-width:2px
+    classDef edge fill:#FFF7ED,stroke:#F97316,color:#7C2D12,stroke-width:2px
+    classDef policy fill:#FEFCE8,stroke:#CA8A04,color:#713F12,stroke-width:2px
+    classDef boundary fill:#FEF2F2,stroke:#DC2626,color:#7F1D1D,stroke-width:2px

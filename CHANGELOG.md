@@ -8,11 +8,14 @@ This project uses documentation-focused versioning. Releases mark meaningful doc
 
 ### Added
 
+- Rendered SVG and PNG diagrams plus editable Mermaid and Excalidraw sources for all six architecture flows.
+- Documentation style guide covering page structure, visual language, accessibility, and public-safety review.
 - Public-safe network privacy and segmentation guide covering encrypted DNS, role-based isolation, directional discovery, and ISP visibility limits.
 - Omada Fusion gateway service documentation.
 
 ### Changed
 
+- Redesigned the main navigation and diagram pages around clearer reader goals and a shared visual system.
 - Updated current network architecture, inventories, catalogs, and diagrams from the legacy pfSense design to Omada Fusion.
 - Documented redundant Pi-hole and local Unbound resolvers with authenticated Quad9 DNS over TLS.
 

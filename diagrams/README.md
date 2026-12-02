@@ -1,24 +1,48 @@
 # Diagrams
 
-This folder contains public-safe Mermaid diagrams for the KeepItTechie homelab. The diagrams explain architecture patterns without exposing live DNS zones, exact host addresses, public IP addresses, private credentials, screenshots, or raw config exports.
+Use these public-safe visuals to understand one architecture question at a time. Every diagram includes a browser-ready SVG, a portable PNG, version-controlled Mermaid source, and an editable Excalidraw scene.
 
-If this is the first stop, start with the homelab overview, then open the diagram for the topic you are studying: DNS, backups, reverse proxying, local AI, or monitoring.
+![Sanitized KeepItTechie homelab architecture](homelab-overview.svg)
 
-## Diagram Index
+## Choose a Diagram
 
-| Diagram | Purpose | Best Starting Point For | File |
-|---|---|---|---|
-| Homelab Overview | Shows the full high-level lab flow from internet access to apps, storage, monitoring, and local AI | Readers who want the big picture first | [homelab-overview.md](homelab-overview.md) |
-| DNS Flow | Shows gateway DHCP, scoped DNS policy, redundant Pi-hole, local Unbound, and authenticated upstream DNS | Readers learning internal DNS, resilience, and privacy | [dns-flow.md](dns-flow.md) |
-| Backup Flow | Shows VM backups, app data, NAS targets, ZFS snapshots, and restore verification | Readers learning backup design and restore proof | [backup-flow.md](backup-flow.md) |
-| Reverse Proxy Flow | Shows internal HTTPS routing and selected public access through a tunnel | Readers learning service identities, TLS, and public/private boundaries | [reverse-proxy-flow.md](reverse-proxy-flow.md) |
-| Local AI Flow | Shows Open WebUI, a local OpenAI-compatible endpoint, llama.cpp, model storage, and GPU runtime | Readers learning local-first AI on Linux | [local-ai-flow.md](local-ai-flow.md) |
-| Monitoring Flow | Shows exporters, Prometheus, Loki, Grafana, generic alerts, and the review loop | Readers learning observability basics | [monitoring-flow.md](monitoring-flow.md) |
+| Diagram | Question It Answers | Page |
+|---|---|---|
+| Homelab Overview | How do the major layers fit together? | [Open overview](homelab-overview.md) |
+| DNS Flow | How do private names, filtering, redundancy, and encrypted upstream DNS work? | [Open DNS flow](dns-flow.md) |
+| Backup Flow | How do backup copies become proven restores? | [Open backup flow](backup-flow.md) |
+| Reverse Proxy Flow | How are private HTTPS and selected public services kept separate? | [Open proxy flow](reverse-proxy-flow.md) |
+| Local AI Flow | How do local clients reach models and GPU inference privately? | [Open AI flow](local-ai-flow.md) |
+| Monitoring Flow | How do metrics and logs become useful operational feedback? | [Open monitoring flow](monitoring-flow.md) |
+
+## Artifact Formats
+
+| Format | Use It For |
+|---|---|
+| SVG | GitHub reading, web pages, and lossless scaling |
+| PNG | Slides, social posts, thumbnails, and video production |
+| Mermaid (`.mmd`) | Fast text edits, reviewable diffs, and regeneration |
+| Excalidraw (`.excalidraw`) | Visual rearrangement, annotation, and teaching callouts |
+
+## Visual Language
+
+| Color | Meaning |
+|---|---|
+| Orange | Internet edge and public entry points |
+| Blue | Network, routing, DNS, and traffic control |
+| Purple | Compute and application workloads |
+| Green | Storage, backup, and retained data |
+| Pink | Monitoring and operational feedback |
+| Gray | Clients and supporting context |
+
+Arrows show the primary direction of traffic, data, or operational feedback. Each page explains the exceptions and limits that color alone cannot communicate.
 
 ## Public-Safe Diagram Rules
 
 - Use `home.example.com`, not a live private domain.
-- Use role labels or clearly fictional ranges instead of live host addresses, subnets, or VLAN IDs.
-- Use role labels when exact host details do not help readers learn the design.
-- Do not add screenshots, raw exports, private certificate paths, tunnel identifiers, usernames, email addresses, or credential material.
-- Review diagrams before publishing to confirm they show architecture, not private infrastructure details.
+- Use roles or fictional ranges instead of live addresses, subnets, or VLAN IDs.
+- Leave out credentials, usernames, emails, tunnel identifiers, and private certificate paths.
+- Prefer one clear question per diagram over a complete operational inventory.
+- Review both the source and rendered image before publishing.
+
+See the [Documentation Style Guide](../docs/documentation-style-guide.md) for layout, accessibility, and maintenance rules.

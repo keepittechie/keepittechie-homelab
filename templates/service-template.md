@@ -1,5 +1,19 @@
 # Service Name
 
+One sentence explaining the service's role and the problem it solves.
+
+> [!NOTE]
+> State whether this page describes current verified behavior, a sanitized example, or a proposed design.
+
+## At a Glance
+
+| Field | Value |
+|---|---|
+| Role |  |
+| Access | Private / Selected public / Public |
+| Criticality | Low / Medium / High |
+| Primary dependency |  |
+
 ## Purpose
 
 Explain what this service does and why it exists in the lab.
@@ -41,6 +55,10 @@ What needs to be backed up?
 
 How would you rebuild this service?
 
+## Validation
+
+How do you prove the service, dependencies, and recovery path work?
+
 ## Security Notes
 
 What should never be exposed?
@@ -48,3 +66,7 @@ What should never be exposed?
 ## Video Notes
 
 How would this be explained on KeepItTechie?
+
+## Related Docs
+
+- Add the most useful next page here.

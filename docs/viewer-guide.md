@@ -2,6 +2,9 @@
 
 This guide explains how readers can use the KeepItTechie homelab repo without getting lost in the number of docs. Pick the path that matches what you want to learn.
 
+> [!TIP]
+> You do not need to read the repo front to back. Choose one goal, follow its path, and use the glossary when a term is unfamiliar.
+
 ## Choose a Path
 
 | If You Want To... | Start Here | Why |
@@ -18,21 +21,11 @@ This guide explains how readers can use the KeepItTechie homelab repo without ge
 
 ## Recommended Path
 
-1. Start with the [Current Setup](current-setup.md).
-2. Read [Replication Quickstart](replication-quickstart.md) if you want to adapt the architecture pattern safely.
-3. Read [Build Your Own Homelab](build-your-own.md) if you want to build your own version in stages.
-4. Use the [Homelab Overview](overview.md) to understand the main roles.
-5. Review [Hardware](hardware.md) for hardware roles.
-6. Browse the [Service Catalog](service-catalog.md).
-7. Open the [diagram index](../diagrams/README.md).
-8. Read the [service matrix](service-matrix.md) to understand what runs where.
-9. Keep the [Glossary](glossary.md) open for unfamiliar terms.
-10. Review [How To Read Service Pages](how-to-read-service-pages.md).
-11. Pick one service area to study.
-12. Compare the service README with the matching [sanitized examples](../examples/README.md).
-13. Review the [Visual Assets Guide](visual-assets-guide.md) before adding images or mockups.
-14. Use the [Security Notes](security-notes.md) before adapting any pattern.
-15. Build safely in a lab before using a pattern for important services.
+1. **Orient:** read the [Current Setup](current-setup.md) and [Homelab Overview](overview.md).
+2. **See the flows:** open the [diagram index](../diagrams/README.md).
+3. **Choose a system:** browse the [Service Catalog](service-catalog.md) and [service matrix](service-matrix.md).
+4. **Learn the pattern:** compare the service page with its [sanitized example](../examples/README.md).
+5. **Build safely:** use the [Replication Quickstart](replication-quickstart.md), [Security Notes](security-notes.md), and a non-production lab first.
 
 ## Good First Topics
 

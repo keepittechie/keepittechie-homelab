@@ -1,0 +1,24 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, ui-sans-serif, system-ui","fontSize":"16px","lineColor":"#64748B"},"flowchart":{"curve":"basis","nodeSpacing":36,"rankSpacing":50}}}%%
+graph LR
+    User["Local user"] --> UI["Optional private web UI"]
+    App["Local application"] --> API["Private OpenAI-compatible API"]
+    UI --> API
+    API --> Runtime["llama.cpp runtime"]
+    Runtime --> GPU["GPU compute"]
+    Runtime --> Models["Local model storage"]
+    API --> Telemetry["Minimal operational telemetry"]
+    Telemetry --> Monitoring["Private monitoring"]
+
+    class User,App client
+    class UI,API access
+    class Runtime compute
+    class GPU accelerator
+    class Models storage
+    class Telemetry,Monitoring observe
+
+    classDef client fill:#F8FAFC,stroke:#64748B,color:#0F172A,stroke-width:2px
+    classDef access fill:#EFF6FF,stroke:#2563EB,color:#1E3A8A,stroke-width:2px
+    classDef compute fill:#F5F3FF,stroke:#7C3AED,color:#4C1D95,stroke-width:2px
+    classDef accelerator fill:#FFF7ED,stroke:#F97316,color:#7C2D12,stroke-width:2px
+    classDef storage fill:#ECFDF5,stroke:#059669,color:#064E3B,stroke-width:2px
+    classDef observe fill:#FDF2F8,stroke:#DB2777,color:#831843,stroke-width:2px

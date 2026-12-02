@@ -1,31 +1,32 @@
-# Local AI Flow Diagram
+# Local AI Flow
 
-This diagram shows the public-safe flow for a local AI stack using Open WebUI, an OpenAI-compatible local API endpoint, llama.cpp, model storage, and a GPU server.
+This diagram shows a private AI request path from local clients to an inference runtime, GPU, and model storage.
+
+> [!TIP]
+> Start with either the user interface or an application, then follow the shared private API path to inference.
 
 ## Diagram
 
-```mermaid
-flowchart TD
-    User[User / Browser] --> WebUI[Open WebUI<br/>openwebui.home.example.com]
-    App[Optional Local App] --> API[Local OpenAI-Compatible API<br/>ai.home.example.com]
-    WebUI --> API
-    API --> Runtime[llama.cpp Runtime]
-    Runtime --> GPU[GPU Server]
-    Runtime --> Models[Local Model Storage]
-    Models --> ModelFiles[Model Files<br/>sanitized paths only]
+![Sanitized local AI request flow](local-ai-flow.svg)
 
-    API --> Logs[Basic Request Metrics<br/>and Operational Logs]
-    Logs --> Monitoring[Monitoring Layer]
-```
+| Format | Best For |
+|---|---|
+| [SVG](local-ai-flow.svg) | Crisp reading in the browser |
+| [PNG](local-ai-flow.png) | Slides, posts, and video production |
+| [Mermaid source](local-ai-flow.mmd) | Text-based editing and version control |
+| [Excalidraw](local-ai-flow.excalidraw) | Visual editing and annotation |
 
 ## How to Read This
 
-Users can interact with local models through Open WebUI, while local apps can call the same private API pattern. The API routes requests to llama.cpp, which loads local model files and uses GPU resources where available.
+The optional interface and local applications share a private API endpoint. The inference runtime loads models from local storage and uses the GPU when the workload supports it.
 
-This pattern is useful for privacy, control, Linux learning, and experimenting with app integrations without depending on a public AI service for every request.
+## Key Takeaways
+
+- A stable API separates applications from the underlying model runtime.
+- Model storage and GPU resources can remain centralized.
+- Local processing reduces third-party data exposure but still requires access controls and logging discipline.
 
 ## Public-Safe Notes
 
-- `ai.home.example.com` and `openwebui.home.example.com` are sanitized examples.
-- Real model paths, prompts with private context, API credentials, and hardware serial details are intentionally omitted.
-- Local AI endpoints should not be exposed publicly without strong authentication and a clear access policy.
+- Model names, hardware identifiers, ports, and host addresses are generalized.
+- No public endpoint is implied by this architecture.

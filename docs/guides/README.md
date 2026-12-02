@@ -4,6 +4,16 @@ This folder collects public-safe topic guides for the KeepItTechie homelab. Each
 
 These pages are not scripts, planning docs, or private runbooks. They are repo-focused learning guides that use sanitized examples and avoid live infrastructure details.
 
+## Pick a Goal
+
+| Goal | Recommended Guide |
+|---|---|
+| Understand the whole lab | [Full Homelab Tour](full-homelab-tour.md) |
+| Improve privacy and device isolation | [Network Privacy and Segmentation](network-privacy-segmentation.md) |
+| Build reliable name resolution | [Homelab DNS and Pi-hole](dns-pihole.md) |
+| Plan recovery before failure | [Backups and Restore Testing](backups-restore.md) |
+| Publish services selectively | [Reverse Proxy and Internal HTTPS](reverse-proxy.md) |
+
 ## Guide Index
 
 | Guide | Topic | Page |
