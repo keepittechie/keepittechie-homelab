@@ -1,35 +1,32 @@
-# Reverse Proxy Flow Diagram
+# Reverse Proxy Flow
 
-This diagram shows the difference between private internal reverse proxy access and selected public access through a tunnel.
+This diagram compares private HTTPS access with the deliberately narrower path used for selected public applications.
+
+> [!TIP]
+> Compare the two entry paths. Both reach the proxy, but only explicitly published services are reachable from the public side.
 
 ## Diagram
 
-```mermaid
-flowchart TD
-    InternalClient[LAN or VPN Client] --> InternalDNS[Internal DNS<br/>home.example.com]
-    InternalDNS --> Proxy[NGINX Reverse Proxy<br/>proxy.home.example.com]
-    Proxy --> TLS[TLS Certificate Layer]
-    TLS --> Grafana[Grafana Backend]
-    TLS --> Wiki[Wiki.js Backend]
-    TLS --> Nextcloud[Nextcloud Backend]
-    TLS --> Dashboard[Dashboard Backend]
-    TLS --> AdminApps[Private Admin Apps]
+![Sanitized private and public reverse proxy flow](reverse-proxy-flow.svg)
 
-    InternetUser[Internet User] --> Tunnel[Cloudflare Tunnel<br/>selected apps only]
-    Tunnel --> PublicPolicy[Access Policy]
-    PublicPolicy --> Proxy
-
-    AdminApps -. not public .-> PrivateOnly[Private LAN / VPN Only]
-```
+| Format | Best For |
+|---|---|
+| [SVG](reverse-proxy-flow.svg) | Crisp reading in the browser |
+| [PNG](reverse-proxy-flow.png) | Slides, posts, and video production |
+| [Mermaid source](reverse-proxy-flow.mmd) | Text-based editing and version control |
+| [Excalidraw](reverse-proxy-flow.excalidraw) | Visual editing and annotation |
 
 ## How to Read This
 
-Internal users resolve service names through internal DNS and reach the reverse proxy directly on the private network. The proxy handles clean HTTPS names and routes requests to the right backend.
+Private clients resolve internal names and connect to the reverse proxy over HTTPS. Public visitors can reach only approved hostnames through the tunnel and public policy layer; the proxy then routes each request to the intended application.
 
-Public access is separate. Only selected apps should be reachable through the tunnel, and those apps should still have appropriate authentication and access policy. Admin dashboards, backup systems, hypervisors, and automation controllers should remain private.
+## Key Takeaways
+
+- A reverse proxy gives services stable names and a consistent TLS boundary.
+- A tunnel does not make every private application public.
+- Publishing policy should be explicit per hostname and service.
 
 ## Public-Safe Notes
 
-- The diagram uses role names instead of exact backend addresses.
-- `proxy.home.example.com` and `home.example.com` are sanitized examples.
-- Real certificate paths, private certificate material, tunnel identifiers, and production routing rules are intentionally omitted.
+- Domains, certificates, tunnel identifiers, and backend addresses are fictional or omitted.
+- Authentication and authorization requirements still depend on the application.

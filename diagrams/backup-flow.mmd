@@ -1,0 +1,27 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, ui-sans-serif, system-ui","fontSize":"16px","lineColor":"#64748B"},"flowchart":{"curve":"basis","nodeSpacing":36,"rankSpacing":48}}}%%
+graph LR
+    Guests["Proxmox guests"] --> PBS["Proxmox Backup Server"]
+    AppData["Application data"] --> Jobs["App-aware backup jobs"]
+    Files["Shared files + media"] --> NAS["Synology NAS"]
+    Datasets["ZFS datasets"] --> Snapshots["ZFS snapshots"]
+    Jobs --> PBS
+    Jobs --> NAS
+    PBS --> Retention["Retention policy"]
+    NAS --> Retention
+    Snapshots --> Review["Snapshot review"]
+    Retention --> Restore["Isolated restore test"]
+    Review --> Restore
+    Restore --> Verify["Boot + service verification"]
+    Verify --> Evidence["Sanitized restore evidence"]
+
+    class Guests,AppData,Files,Datasets source
+    class PBS,NAS,Snapshots storage
+    class Jobs,Retention,Review process
+    class Restore,Verify verify
+    class Evidence success
+
+    classDef source fill:#F8FAFC,stroke:#64748B,color:#0F172A,stroke-width:2px
+    classDef storage fill:#ECFDF5,stroke:#059669,color:#064E3B,stroke-width:2px
+    classDef process fill:#EFF6FF,stroke:#2563EB,color:#1E3A8A,stroke-width:2px
+    classDef verify fill:#FFF7ED,stroke:#F97316,color:#7C2D12,stroke-width:2px
+    classDef success fill:#F0FDF4,stroke:#16A34A,color:#14532D,stroke-width:2px

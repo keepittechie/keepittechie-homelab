@@ -1,41 +1,32 @@
-# Monitoring Flow Diagram
+# Monitoring Flow
 
-This diagram shows how metrics, logs, service checks, dashboards, and review loops fit together in the KeepItTechie homelab monitoring stack.
+This diagram follows metrics and logs from infrastructure sources through collection, storage, dashboards, alerts, and operational review.
+
+> [!TIP]
+> Read left to right, then follow the feedback arrow from verification back into the monitored environment.
 
 ## Diagram
 
-```mermaid
-flowchart TD
-    Linux[Linux Hosts] --> NodeExporter[Node Exporter]
-    Docker[Docker Hosts] --> CAdvisor[cAdvisor]
-    Proxmox[Proxmox] --> ProxmoxExporter[Proxmox Exporter]
-    Services[Internal Services] --> Blackbox[Blackbox Exporter]
-    Speed[Network Speed Checks] --> Speedtest[Speedtest Exporter]
+![Sanitized monitoring and operational feedback flow](monitoring-flow.svg)
 
-    NodeExporter --> Prometheus[Prometheus<br/>prometheus.home.example.com]
-    CAdvisor --> Prometheus
-    ProxmoxExporter --> Prometheus
-    Blackbox --> Prometheus
-    Speedtest --> Prometheus
-
-    Linux --> Promtail[Promtail]
-    Docker --> Promtail
-    Promtail --> Loki[Loki<br/>loki.home.example.com]
-
-    Prometheus --> Grafana[Grafana Dashboards<br/>grafana.home.example.com]
-    Loki --> Grafana
-    Grafana --> Alerts[Generic Alerts]
-    Alerts --> Review[Review and Fix Loop]
-```
+| Format | Best For |
+|---|---|
+| [SVG](monitoring-flow.svg) | Crisp reading in the browser |
+| [PNG](monitoring-flow.png) | Slides, posts, and video production |
+| [Mermaid source](monitoring-flow.mmd) | Text-based editing and version control |
+| [Excalidraw](monitoring-flow.excalidraw) | Visual editing and annotation |
 
 ## How to Read This
 
-Exporters collect metrics from hosts, containers, Proxmox, service checks, and network tests. Prometheus stores metrics. Promtail ships logs to Loki. Grafana brings metrics and logs together into dashboards.
+Hosts, services, and network devices feed metrics and logs into separate collectors and stores. Dashboards support investigation, alerts prompt review, and verification confirms whether a corrective action worked.
 
-The goal is not to monitor everything on day one. Start with simple host health, storage, service uptime, and backup visibility, then add dashboards as the lab grows.
+## Key Takeaways
+
+- Metrics and logs answer different questions and work best together.
+- Alerts should lead to a review and verification loop, not blind automation.
+- Monitoring infrastructure should remain private unless a specific access path is justified.
 
 ## Public-Safe Notes
 
-- Service names use sanitized examples such as `grafana.home.example.com`, `prometheus.home.example.com`, and `loki.home.example.com`.
-- The diagram does not include private alert destinations, real dashboard screenshots, or raw log output.
-- Alerts are shown generically so the repo does not expose private operations details.
+- Alert destinations, retention settings, credentials, and internal addresses are omitted.
+- Product names illustrate roles and can be replaced by equivalent tools.

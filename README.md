@@ -11,20 +11,19 @@ Think of it as a teaching repo, not a config dump. The docs explain the patterns
 
 Current documentation baseline: [v0.1.0](docs/releases/v0.1.0.md). See the [changelog](CHANGELOG.md) for release history.
 
+![Sanitized KeepItTechie homelab architecture](diagrams/homelab-overview.svg)
+
+> [!NOTE]
+> This is a public-safe learning repo. It explains the design without publishing live addresses, credentials, private DNS zones, or raw infrastructure exports.
+
 ## Start Here
 
-| Start With | Link | Why |
+| Path | Start Here | Continue With |
 |---|---|---|
-| Tour the lab | [Current Setup](docs/current-setup.md) | See what is running and why it exists |
-| Build in stages | [Build Your Own Homelab](docs/build-your-own.md) | Start small and add one layer at a time |
-| Replicate safely | [Replication Quickstart](docs/replication-quickstart.md) | Copy the architecture pattern without copying private details |
-| Follow a path | [Viewer Guide](docs/viewer-guide.md) | Choose the best route through the repo |
-| Find everything | [Documentation Index](docs/docs-index.md) | Browse every major guide by topic |
-| Learn the terms | [Glossary](docs/glossary.md) | Look up homelab vocabulary as you read |
-| See the map | [Diagrams](diagrams/README.md) | Follow sanitized architecture and service flows |
-| Study examples | [Sanitized Examples](examples/README.md) | Learn safe config patterns without private values |
-| Plan visuals | [Visual Assets Guide](docs/visual-assets-guide.md) | Prepare safe diagrams, mockups, thumbnails, and future screenshots |
-| Browse services | [Service Catalog](docs/service-catalog.md) | Pick a service and learn what it does |
+| **Explore the lab** | [Current Setup](docs/current-setup.md) | [Visual diagrams](diagrams/README.md) and [Service Catalog](docs/service-catalog.md) |
+| **Build your own** | [Build Your Own Homelab](docs/build-your-own.md) | [Replication Quickstart](docs/replication-quickstart.md) and [Sanitized Examples](examples/README.md) |
+| **Operate safely** | [Security Notes](docs/security-notes.md) | [Backups](docs/storage-and-backups.md) and [Maintenance Checklist](docs/maintenance-checklist.md) |
+| **Find a topic** | [Viewer Guide](docs/viewer-guide.md) | [Documentation Index](docs/docs-index.md) and [Glossary](docs/glossary.md) |
 
 The [Documentation Index](docs/docs-index.md) is the deeper table of contents. Use it when you want the service matrix, core infrastructure guide, storage and monitoring guide, apps and AI guide, security notes, release notes, or maintenance docs.
 
@@ -57,11 +56,11 @@ The [examples directory](examples/README.md) contains public-safe templates for 
 
 These examples are teaching templates, not production config dumps. Replace placeholder values only in private config, and never commit real credentials.
 
-## Current Architecture
+## Architecture at a Glance
 
 The sanitized high-level architecture is documented here:
 
-- [Mermaid homelab overview](diagrams/homelab-overview.md)
+- [Visual homelab overview](diagrams/homelab-overview.md)
 - [Diagram index](diagrams/README.md)
 
 At a high level, the flow is:
@@ -160,8 +159,8 @@ Pull requests run lightweight documentation checks for Markdown links, diagram s
 |---|---|
 | `docs/` | Main reader-facing documentation |
 | `services/` | Per-service breakdowns |
-| `diagrams/` | Public-safe architecture diagrams and placeholders |
-| `assets/` | Placeholder area for reviewed public-safe visual assets |
+| `diagrams/` | Public-safe diagram pages, rendered images, and editable sources |
+| `assets/` | Reviewed screenshots, thumbnails, mockups, and supporting visuals |
 | `examples/` | Sanitized configuration examples and templates |
 | `inventory/sanitized/` | Safe example inventory |
 | `inventory/private.example/` | Pattern for private inventory that should stay untracked |

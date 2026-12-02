@@ -2,6 +2,8 @@
 
 This is a public documentation repo for the KeepItTechie homelab. Contributions are welcome when they make the material clearer, safer, or easier for readers to learn from.
 
+Read the [Documentation Style Guide](docs/documentation-style-guide.md) before making structural or visual changes.
+
 ## Good Contributions
 
 - Typo fixes
@@ -45,6 +47,7 @@ grafana.home.example.com
 - [ ] Local docs checks were run when practical.
 - [ ] The service matrix or roadmap was updated if the change affects them.
 - [ ] Screenshots follow the screenshot policy or are not included.
+- [ ] Diagram source and all rendered/editable artifacts were updated together.
 
 Use the [pull request template](.github/pull_request_template.md) when opening changes. For safety-sensitive updates, review the [Pre-Publish Review Checklist](docs/pre-publish-review.md) and [Screenshot Policy](docs/screenshots-policy.md).
 

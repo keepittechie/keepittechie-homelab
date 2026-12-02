@@ -2,6 +2,9 @@
 
 Use this page when the README is too high-level and a more complete map of the repo is useful.
 
+> [!TIP]
+> New reader? Use the [Viewer Guide](viewer-guide.md). Looking for one system? Jump to the matching category below. Contributing? Read the [Documentation Style Guide](documentation-style-guide.md).
+
 ## Start Here
 
 | Page | Purpose |
@@ -17,6 +20,7 @@ Use this page when the README is too high-level and a more complete map of the r
 | [Glossary](glossary.md) | Short definitions for common homelab terms |
 | [Service Matrix](service-matrix.md) | Service-by-service comparison |
 | [How To Read Service Pages](how-to-read-service-pages.md) | Explains the standard service README sections |
+| [Documentation Style Guide](documentation-style-guide.md) | Shared structure and visual language for repo pages |
 
 ## Architecture and Diagrams
 
@@ -92,6 +96,7 @@ Use this page when the README is too high-level and a more complete map of the r
 | [Screenshot Policy](screenshots-policy.md) | Screenshot review rules |
 | [Visual Assets Guide](visual-assets-guide.md) | Visual review rules and asset planning |
 | [Contributing](../CONTRIBUTING.md) | Contribution guidance |
+| [Documentation Style Guide](documentation-style-guide.md) | Page structure, diagrams, callouts, and accessibility |
 | [GitHub Repo Settings](github-repo-settings.md) | Suggested public repo settings |
 
 ## Release and Maintenance

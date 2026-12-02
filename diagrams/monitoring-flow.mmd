@@ -1,0 +1,29 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, ui-sans-serif, system-ui","fontSize":"16px","lineColor":"#64748B"},"flowchart":{"curve":"basis","nodeSpacing":34,"rankSpacing":48}}}%%
+graph LR
+    Hosts["Linux + Proxmox hosts"] --> Exporters["Host exporters"]
+    Containers["Containers"] --> ContainerMetrics["Container metrics"]
+    Services["Internal services"] --> Checks["Endpoint checks"]
+    Hosts --> Logs["Log shippers"]
+    Containers --> Logs
+    Exporters --> Metrics["Metrics store"]
+    ContainerMetrics --> Metrics
+    Checks --> Metrics
+    Logs --> LogStore["Log store"]
+    Metrics --> Dashboards["Private dashboards"]
+    LogStore --> Dashboards
+    Dashboards --> Alerts["Actionable alerts"]
+    Alerts --> Review["Review / fix / verify"]
+
+    class Hosts,Containers,Services source
+    class Exporters,ContainerMetrics,Checks,Logs collect
+    class Metrics,LogStore storage
+    class Dashboards observe
+    class Alerts alert
+    class Review success
+
+    classDef source fill:#F8FAFC,stroke:#64748B,color:#0F172A,stroke-width:2px
+    classDef collect fill:#EFF6FF,stroke:#2563EB,color:#1E3A8A,stroke-width:2px
+    classDef storage fill:#ECFDF5,stroke:#059669,color:#064E3B,stroke-width:2px
+    classDef observe fill:#F5F3FF,stroke:#7C3AED,color:#4C1D95,stroke-width:2px
+    classDef alert fill:#FFF7ED,stroke:#F97316,color:#7C2D12,stroke-width:2px
+    classDef success fill:#F0FDF4,stroke:#16A34A,color:#14532D,stroke-width:2px

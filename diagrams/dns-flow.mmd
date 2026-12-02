@@ -1,0 +1,29 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, ui-sans-serif, system-ui","fontSize":"16px","lineColor":"#64748B"},"flowchart":{"curve":"basis","nodeSpacing":34,"rankSpacing":48}}}%%
+graph LR
+    Clients["Client networks<br/>LAN / WiFi / IoT / Management"] --> DHCP["Gateway DHCP<br/>advertises both resolvers"]
+    DHCP --> Primary["Pi-hole primary<br/>filter + local records"]
+    DHCP -. fallback .-> Secondary["Pi-hole secondary<br/>separate Proxmox host"]
+    Primary --> Local["Private service names"]
+    Secondary --> Local
+    Primary --> Block["Blocked trackers<br/>+ known DoH endpoints"]
+    Secondary --> Block
+    Primary --> U1["Local Unbound"]
+    Secondary --> U2["Local Unbound"]
+    U1 -->|"authenticated TLS"| Quad9["Quad9"]
+    U2 -->|"authenticated TLS"| Quad9
+
+    class Clients client
+    class DHCP network
+    class Primary,Secondary dns
+    class Local success
+    class Block blocked
+    class U1,U2 resolver
+    class Quad9 edge
+
+    classDef client fill:#F8FAFC,stroke:#64748B,color:#0F172A,stroke-width:2px
+    classDef network fill:#EFF6FF,stroke:#2563EB,color:#1E3A8A,stroke-width:2px
+    classDef dns fill:#F5F3FF,stroke:#7C3AED,color:#4C1D95,stroke-width:2px
+    classDef resolver fill:#ECFDF5,stroke:#059669,color:#064E3B,stroke-width:2px
+    classDef success fill:#F0FDF4,stroke:#16A34A,color:#14532D,stroke-width:2px
+    classDef blocked fill:#FEF2F2,stroke:#DC2626,color:#7F1D1D,stroke-width:2px
+    classDef edge fill:#FFF7ED,stroke:#F97316,color:#7C2D12,stroke-width:2px
