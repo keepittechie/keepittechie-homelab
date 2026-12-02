@@ -6,11 +6,11 @@ This diagram shows the public-safe high-level architecture of the KeepItTechie h
 
 ```mermaid
 flowchart TD
-    Internet[Internet] --> Access[Cloudflare Tunnel / VPN]
-    Access --> Firewall[pfSense Firewall]
-    Firewall --> Networks[LAN / VLANs<br/>10.10.0.0/24 example]
+    Internet[Internet] --> Gateway[Omada Fusion Gateway]
+    Gateway --> Networks[Trusted LAN / Servers / IoT<br/>Trusted WiFi / Management]
+    Internet --> Access[Cloudflare Tunnel<br/>selected public apps only]
 
-    Networks --> DNS[DNS Layer<br/>Pi-hole Primary + Secondary]
+    Networks --> DNS[DNS Layer<br/>Pi-hole Pair + Local Unbound]
     Networks --> Virt[Virtualization Layer<br/>Proxmox]
     Networks --> Storage[Storage Layer]
     Networks --> Monitoring[Monitoring Layer]
@@ -18,6 +18,7 @@ flowchart TD
 
     DNS --> LocalRecords[Local DNS Records<br/>home.example.com]
     DNS --> Filtering[DNS Filtering]
+    DNS --> Encrypted[Authenticated DNS over TLS<br/>Quad9]
 
     Virt --> Docker[Docker / App Hosts]
     Virt --> Media[Media Services]
@@ -57,13 +58,13 @@ flowchart TD
 
 ## How to Read This
 
-Start at the top and follow traffic inward. Internet access reaches the lab only through controlled paths such as a tunnel or VPN. pfSense is the network policy point, Pi-hole handles internal DNS, and Proxmox hosts most workloads.
+Start at the top and follow traffic inward. Omada Fusion is the routing, DHCP, segmentation, and firewall-policy point. Pi-hole and local Unbound handle internal and encrypted upstream DNS, while Proxmox hosts most workloads. Cloudflare Tunnel is a separate exception for selected public applications, not a general path into the private network.
 
 The lower layers show service categories rather than exact machine details. This keeps the diagram useful for learning while avoiding a public map of private infrastructure.
 
 ## Public-Safe Notes
 
 - DNS names use examples such as `home.example.com`, `proxy.home.example.com`, and `grafana.home.example.com`.
-- Network examples use `10.10.0.0/24` instead of exact host addresses.
+- Networks are described by role instead of publishing live subnets or VLAN IDs.
 - Real public domains, public IP addresses, account IDs, credentials, certificate paths, and production exports are intentionally omitted.
 - Role labels are used when exact host identity does not help readers understand the architecture.

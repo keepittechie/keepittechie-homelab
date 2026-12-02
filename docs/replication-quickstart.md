@@ -121,7 +121,7 @@ Related docs:
 
 - [Network Design](network.md)
 - [Core Infrastructure](core-infrastructure.md)
-- [pfSense](../services/pfsense/README.md)
+- [Omada Fusion](../services/omada-fusion/README.md)
 - [DNS Flow Diagram](../diagrams/dns-flow.md)
 
 ## Phase 3: Add DNS

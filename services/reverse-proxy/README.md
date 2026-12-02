@@ -90,7 +90,7 @@ This is a placeholder. Do not copy live certificate paths, real backend names, o
 ## Security Notes
 
 - Do not expose every dashboard just because it has a proxy entry.
-- Keep Proxmox, PBS, pfSense, Pi-hole admin, and monitoring private unless there is a specific hardened access plan.
+- Keep Proxmox, PBS, Omada Fusion, Pi-hole administration, and monitoring private unless there is a specific hardened access plan.
 - Do not publish certificate files or private CA material.
 - Be careful with proxy screenshots because they can reveal internal hostnames.
 

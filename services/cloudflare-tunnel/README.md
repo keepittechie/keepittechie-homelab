@@ -68,7 +68,7 @@ Sanitized service exposure table:
 | Nextcloud | Limited | Strong user auth and hardening | Review carefully before publishing |
 | Grafana | No by default | VPN or trusted LAN | Dashboards can leak infrastructure |
 | Proxmox | No | VPN only | Hypervisor admin interface |
-| pfSense | No | VPN only | Firewall admin interface |
+| Omada Fusion | No | Management only | Gateway admin interface |
 | FinanceHQ | No | Private LAN | Sensitive personal data |
 | CareerFill | No | Private LAN | Sensitive career data |
 

@@ -6,16 +6,16 @@ It is a public-safe learning map, not a live service export. The repo intentiona
 
 ## Network and Access
 
-### pfSense
+### Omada Fusion
 
-- **Purpose:** Firewall, routing, DHCP, VPN, and segmentation.
+- **Purpose:** Firewall, routing, DHCP, segmentation, and management recovery.
 - **Why it matters:** This is the control point that keeps admin services private and gives the rest of the lab a clean network foundation.
-- **Access:** Private / VPN only.
-- **Learn more:** [pfSense](../services/pfsense/README.md)
+- **Access:** Management only.
+- **Learn more:** [Omada Fusion](../services/omada-fusion/README.md)
 
 ### Pi-hole
 
-- **Purpose:** Internal DNS, local records, and DNS filtering with primary and secondary resolvers.
+- **Purpose:** Internal DNS, local records, filtering, local Unbound, and encrypted upstream forwarding with primary and secondary resolvers.
 - **Why it matters:** Readers can learn why names such as `grafana.home.example.com` are easier to manage than raw addresses.
 - **Access:** Private LAN.
 - **Learn more:** [Pi-hole](../services/pihole/README.md)

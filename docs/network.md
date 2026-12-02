@@ -1,101 +1,106 @@
 # Network Design
 
-The network is built around pfSense, internal DNS, readable service names, and conservative exposure. The public examples in this repo use `10.10.0.0/24` and `home.example.com`.
+The network is built around an Omada Fusion gateway, redundant local DNS, readable service names, and role-based segmentation. Public examples use `home.example.com` and role labels instead of the live address plan.
 
-For visual references, see the [DNS flow diagram](../diagrams/dns-flow.md), [reverse proxy flow diagram](../diagrams/reverse-proxy-flow.md), and [Homelab DNS and Pi-hole guide](guides/dns-pihole.md). For terms such as LAN, VLAN, DNS, DHCP, service identity, and machine identity, use the [Glossary](glossary.md).
+For visual references, see the [DNS flow diagram](../diagrams/dns-flow.md), [homelab overview](../diagrams/homelab-overview.md), and [Network Privacy and Segmentation guide](guides/network-privacy-segmentation.md).
 
 ## Core Flow
 
 ```text
 Client device
   |
-Pi-hole DNS
+Omada Fusion gateway and firewall policy
   |
-pfSense firewall
+Pi-hole primary or secondary
   |
-Internal service or internet
+Local Unbound
+  |
+Authenticated DNS over TLS to Quad9
 ```
 
-For internal web apps, DNS points users at the reverse proxy:
+Internal web applications use service identities through the reverse proxy:
 
 ```text
-grafana.home.example.com
+service.home.example.com
   |
 NGINX reverse proxy
   |
-Grafana container or VM backend
+Approved application backend
 ```
+
+## Network Roles
+
+| Role | Purpose | Default Policy |
+|---|---|---|
+| Trusted LAN | Administrative workstations and trusted wired clients | Broadest private access, still governed by explicit rules |
+| Servers | Hypervisors, infrastructure, and application workloads | Required service paths and controlled egress |
+| IoT | Televisions, assistants, and low-trust devices | Internet access plus narrowly approved internal services |
+| Trusted WiFi | Household computers and phones | Normal client access without infrastructure administration |
+| Management | Gateway, switch, access point, and recovery administration | Restricted recovery path; never public |
+
+No additional subnet is required merely to improve privacy. The existing roles provide useful boundaries when policy is ordered correctly.
 
 ## DNS Strategy
 
-| Record Type | Example | Purpose |
-|---|---|---|
-| Machine identity | `pontus.home.example.com` | Names the VM or physical host |
-| Service identity | `pihole1.home.example.com` | Names the service role |
-| Reverse proxy identity | `grafana.home.example.com` | Gives users a clean service URL |
-| Storage identity | `nas.home.example.com` | Keeps storage access readable |
+| Layer | Responsibility |
+|---|---|
+| Gateway DHCP | Advertise both local resolvers |
+| Pi-hole pair | Local records, filtering, query policy, and availability |
+| Local Unbound on each resolver | Validate and forward permitted public queries |
+| Quad9 over authenticated TLS | Encrypted upstream resolution |
 
-Pi-hole handles DNS filtering and local records. pfSense remains the network policy point and can hand out DNS settings through DHCP.
+The two DNS resolvers run on different virtualization hosts. This keeps routine name resolution available during maintenance of either host.
 
-## Example Internal Records
+Ordinary port 53 traffic from IoT and trusted WiFi is redirected to the approved DNS pair. Direct DNS over TLS and DNS over QUIC are blocked from client networks. Known DNS-over-HTTPS destinations are filtered, but generic HTTPS cannot be perfectly classified; hardcoded or previously unknown DoH endpoints remain a limitation.
 
-```text
-10.10.0.x    firewall.home.example.com
-10.10.0.x    pihole1.home.example.com pontus.home.example.com
-10.10.0.x    pihole2.home.example.com priapus.home.example.com
-10.10.0.x    proxy.home.example.com zelus.home.example.com
-10.10.0.x    proxmox.home.example.com
-10.10.0.x    plex.home.example.com apollo.home.example.com
-10.10.0.x    grafana.home.example.com wiki.home.example.com apps.home.example.com
-10.10.0.x    ai.home.example.com hephaestus.home.example.com
-```
+## Firewall Order
 
-These are sanitized examples, not a live zone file.
+Rule order matters:
 
-## Segmentation Model
+1. Permit the exact cross-network services that are needed.
+2. Permit the approved DNS path.
+3. Redirect ordinary DNS only on the intended client networks.
+4. Deny other private-network destinations.
+5. Permit internet egress.
 
-| Network | Purpose | Default Trust |
-|---|---|---|
-| LAN / Admin | Admin workstations and trusted servers | Highest |
-| Server / Lab | Proxmox VMs and services | High, but controlled |
-| Media | Media services and storage clients | Limited to required paths |
-| IoT | Smart devices and low-trust hardware | Restricted |
-| Guest | Visitor devices | Internet-only |
-| VPN | Remote admin access | Treated like admin, with strong auth |
+Putting a broad private-network deny before required exceptions will break services even when those services are otherwise configured correctly.
 
-The lab can run with a simple LAN, but documenting the segmentation model helps readers understand how to grow safely.
+## Directional Discovery
 
-## Firewall Principles
+Multicast discovery is reflected only where a feature needs it:
 
-- Start with least privilege between network segments.
-- Keep admin interfaces off the public internet.
-- Allow DNS to Pi-hole and internet egress only where needed.
-- Allow reverse proxy traffic to approved backend services.
-- Use VPN or trusted LAN access for pfSense, Proxmox, PBS, NAS, AWX, and monitoring.
-- Review public services separately from private services.
+- Cast and AirPlay discovery can travel from IoT toward trusted clients.
+- Print and scan discovery can travel from trusted WiFi toward trusted wired devices.
+- KDE Connect discovery can travel between trusted wired and trusted WiFi clients.
+
+This is safer than bridging every multicast announcement between every network.
+
+## ISP Visibility
+
+Encrypted DNS prevents routine plaintext upstream DNS questions from being visible to the ISP. It does not hide destination IP addresses, connection timing, duration, traffic volume, or every hostname signal. A network-wide VPN would shift that visibility to the VPN provider; this design intentionally does not deploy one.
 
 ## Public Access Pattern
 
-Cloudflare Tunnel is used for selected public services only. The important teaching point is that public access is a deliberate exception, not the default.
-
-| Service Type | Public Access Guidance |
-|---|---|
-| Admin tools | Do not publish |
-| Monitoring | Keep private |
-| Automation | Keep private |
-| Personal finance / career apps | Keep private |
-| Public docs or portfolio content | Publish only intentionally |
-| Media services | Limit exposure and use strong authentication |
+Cloudflare Tunnel is used for selected public services only. Administrative interfaces, storage, monitoring, DNS, and management stay private.
 
 ## Troubleshooting Checklist
 
-1. Confirm the client is using Pi-hole for DNS.
-2. Confirm the local DNS record resolves to the expected private address.
-3. Confirm pfSense allows the path between client and service.
-4. Confirm the reverse proxy can reach the backend.
-5. Confirm the service itself is listening.
-6. Check logs in the app, proxy, and monitoring stack.
+1. Confirm the client received both approved DNS resolvers.
+2. Confirm the local record resolves to the intended private service identity.
+3. Confirm the gateway rule order permits the required path.
+4. Confirm DNS redirection or encrypted-DNS blocking is scoped to the intended network.
+5. Confirm the reverse proxy can reach the backend.
+6. Confirm the service is listening and healthy.
+7. Use the Management path for recovery instead of weakening policy globally.
 
 ## Public Repo Boundary
 
-Do not commit raw firewall exports, switch backups, full DNS zone files, VPN configs, public IPs, or screenshots that reveal sensitive records.
+Do not commit raw gateway exports, switch backups, full DNS zones, VPN configurations, public IPs, client identifiers, or screenshots that reveal live policy.
+
+## Related Docs
+
+- [Network Privacy and Segmentation](guides/network-privacy-segmentation.md)
+- [Homelab DNS and Pi-hole](guides/dns-pihole.md)
+- [Omada Fusion](../services/omada-fusion/README.md)
+- [Pi-hole](../services/pihole/README.md)
+- [Legacy pfSense design reference](../services/pfsense/README.md)

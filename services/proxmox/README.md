@@ -22,7 +22,7 @@ VMs and containers
 DNS, proxy, apps, monitoring, media, AI, automation
 ```
 
-Proxmox is the platform underneath most lab workloads. pfSense controls network policy, Pi-hole provides DNS, and Proxmox provides the compute layer.
+Proxmox is the platform underneath most lab workloads. Omada Fusion controls network policy, the Pi-hole and Unbound pair provides DNS, and Proxmox provides the compute layer.
 
 ## Host / Runtime
 

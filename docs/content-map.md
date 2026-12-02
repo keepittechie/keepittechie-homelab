@@ -9,8 +9,9 @@ For guided reading paths, see [Learning Paths](learning-paths.md).
 | Topic | Reader Takeaway | Start Here |
 |---|---|---|
 | Full homelab overview | How the major pieces fit together without getting lost in tools | [Current Setup](current-setup.md), [Full Homelab Tour Guide](guides/full-homelab-tour.md) |
-| pfSense firewall design | Basic routing, DHCP, firewall policy, and safe exposure boundaries | [Network Design](network.md), [pfSense](../services/pfsense/README.md) |
-| Pi-hole DNS pair | Local DNS, redundancy, filtering, and service names | [Homelab DNS and Pi-hole](guides/dns-pihole.md), [Pi-hole](../services/pihole/README.md) |
+| Omada Fusion gateway design | Routing, DHCP, ordered firewall policy, segmentation, and recovery boundaries | [Network Design](network.md), [Omada Fusion](../services/omada-fusion/README.md) |
+| Pi-hole, Unbound, and encrypted DNS | Local DNS, redundancy, filtering, and authenticated upstream forwarding | [Homelab DNS and Pi-hole](guides/dns-pihole.md), [Pi-hole](../services/pihole/README.md) |
+| Network privacy and segmentation | IoT isolation, directional discovery, DNS enforcement, and ISP visibility limits | [Network Privacy and Segmentation](guides/network-privacy-segmentation.md) |
 | Proxmox virtualization | Why VMs make a homelab easier to test, group, and rebuild | [Proxmox VM Layout](guides/proxmox-vm-layout.md), [Proxmox](../services/proxmox/README.md) |
 | Proxmox Backup Server | Backups, retention concepts, and restore tests that actually matter | [Backups and Restore Testing](guides/backups-restore.md), [PBS](../services/proxmox-backup-server/README.md) |
 | Synology and ZFS storage | Appliance NAS workflows and Linux storage learning | [Storage and Backups](storage-and-backups.md), [Storage and Monitoring](storage-monitoring.md) |

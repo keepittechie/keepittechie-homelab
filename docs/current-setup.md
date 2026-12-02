@@ -10,21 +10,24 @@ Exact host IPs, private domains, credentials, private certificates, tunnel ident
 
 ## Network
 
-The tour starts at the network edge. pfSense is the firewall and router, so it is the part of the lab that decides how traffic moves between the internet, trusted devices, lab services, and lower-trust networks.
+The tour starts at the network edge. Omada Fusion is the current firewall, router, DHCP service, and segmentation control point. It decides how traffic moves between the internet, trusted devices, lab services, IoT devices, WiFi clients, and private management interfaces.
 
-Pi-hole provides the internal DNS layer. The lab uses a primary and secondary DNS pattern so clients can keep resolving names during maintenance or failure of one resolver. For beginners, the key thing to understand is that DNS turns a service name such as `grafana.home.example.com` into the place that service lives.
+Pi-hole provides the internal DNS layer. The lab uses primary and secondary resolvers on different Proxmox hosts so clients can keep resolving names during maintenance or failure of one host. Each Pi-hole uses a local Unbound instance, which forwards permitted internet lookups to Quad9 over authenticated DNS over TLS.
 
-The public docs use `10.10.0.0/24` as an example network and describe VLAN or segmentation concepts without publishing the real network map.
+The public docs describe five roles without publishing live VLAN IDs or address ranges: trusted wired LAN, Servers, IoT, trusted WiFi, and Management. Specific service exceptions come before broad private-address denies. Management stays outside forced DNS redirection as the recovery path.
 
-This section teaches how routing, firewall policy, DHCP, DNS, and segmentation work together instead of treating them as separate topics.
+Ordinary DNS from IoT and trusted WiFi is redirected to the Pi-hole pair. Direct DNS over TLS and DNS over QUIC are blocked from client networks, while known DNS-over-HTTPS endpoints are filtered at Pi-hole. Discovery is directional for Cast, printing, and KDE Connect rather than broadly reflected between networks.
+
+This section teaches how routing, firewall order, DHCP, encrypted DNS, discovery, recovery, and segmentation work together instead of treating them as separate topics.
 
 Related docs:
 
 - [Homelab DNS and Pi-hole Guide](guides/dns-pihole.md)
+- [Network Privacy and Segmentation Guide](guides/network-privacy-segmentation.md)
 - [Network Design](network.md)
 - [Core Infrastructure](core-infrastructure.md)
 - [DNS Flow Diagram](../diagrams/dns-flow.md)
-- [pfSense](../services/pfsense/README.md)
+- [Omada Fusion](../services/omada-fusion/README.md)
 - [Pi-hole](../services/pihole/README.md)
 
 ## Virtualization

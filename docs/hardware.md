@@ -32,16 +32,16 @@ Public-safe compute examples:
 
 ## Network
 
-The network hardware supports routing, segmentation, DNS, and access control. pfSense is the main firewall and router. Pi-hole provides internal DNS and filtering. A managed switch or Wi-Fi access layer can support client access and network separation.
+The network hardware supports routing, segmentation, DNS, and access control. An Omada Fusion appliance is the current firewall and router. An Omada managed switch and WiFi 7 access point carry the network roles, while the redundant Pi-hole and Unbound pair provides internal DNS, filtering, and encrypted upstream forwarding.
 
 Public-safe network examples:
 
 | Network Role | Purpose | Reader Lesson |
 |---|---|---|
-| pfSense firewall/router | Routing, DHCP, firewall policy, VPN, segmentation | Network policy should have a clear control point |
-| Pi-hole primary and secondary | Internal DNS and filtering | DNS redundancy keeps service names available |
-| Managed switch | Wired connectivity and possible VLAN support | Segmentation starts with both design and hardware support |
-| Wi-Fi access layer | Client connectivity | Wireless access should not replace firewall policy |
+| Omada Fusion gateway | Routing, DHCP, firewall policy, and segmentation | Network policy should have a clear control point and recovery path |
+| Pi-hole and Unbound pair | Internal DNS, filtering, DNSSEC, and encrypted upstream forwarding | DNS redundancy keeps service names available during maintenance |
+| Omada managed switch | Wired connectivity and VLAN transport | Segmentation requires both hardware support and gateway policy |
+| WiFi 7 access point | Trusted WiFi and IoT connectivity | Wireless network names do not replace firewall boundaries |
 
 ## Storage
 

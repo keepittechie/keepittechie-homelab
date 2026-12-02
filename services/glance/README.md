@@ -68,7 +68,7 @@ Sanitized dashboard grouping:
 
 | Group | Example Services | Purpose | Public Notes |
 |---|---|---|---|
-| Core Infrastructure | pfSense, Pi-hole, Proxmox, PBS | Admin entry points | Keep private |
+| Core Infrastructure | Omada Fusion, Pi-hole, Proxmox, PBS | Admin entry points | Keep private |
 | Monitoring | Grafana, Prometheus, Loki | Visibility and troubleshooting | Do not publish live dashboards |
 | Media | Plex, Tautulli, Tdarr | Media workflows | Keep user data private |
 | Documentation | Wiki.js, GitHub repo | Notes and public docs | Separate public/private links |

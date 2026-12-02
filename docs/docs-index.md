@@ -26,7 +26,7 @@ Use this page when the README is too high-level and a more complete map of the r
 | [Visual Assets Guide](visual-assets-guide.md) | Planning and review guide for future public-safe visuals |
 | [Assets Index](../assets/README.md) | Placeholder folder map for future reviewed assets |
 | [Homelab Overview Diagram](../diagrams/homelab-overview.md) | High-level architecture flow |
-| [DNS Flow](../diagrams/dns-flow.md) | Internal DNS and Pi-hole flow |
+| [DNS Flow](../diagrams/dns-flow.md) | Redundant local DNS, Unbound, and authenticated upstream flow |
 | [Backup Flow](../diagrams/backup-flow.md) | Backup and restore test flow |
 | [Reverse Proxy Flow](../diagrams/reverse-proxy-flow.md) | Internal HTTPS and selected public access |
 | [Local AI Flow](../diagrams/local-ai-flow.md) | Local AI request path |
@@ -38,8 +38,9 @@ Use this page when the README is too high-level and a more complete map of the r
 |---|---|
 | [Core Infrastructure](core-infrastructure.md) | Firewall, DNS, virtualization, backups, proxying, and tunnel overview |
 | [Network Design](network.md) | DNS, segmentation, firewall principles, and troubleshooting |
-| [pfSense](../services/pfsense/README.md) | Firewall and routing deep dive |
+| [Omada Fusion](../services/omada-fusion/README.md) | Current firewall, routing, and segmentation deep dive |
 | [Pi-hole](../services/pihole/README.md) | DNS and filtering deep dive |
+| [Network Privacy and Segmentation](guides/network-privacy-segmentation.md) | Encrypted DNS, network boundaries, and ISP visibility |
 | [Proxmox](../services/proxmox/README.md) | Virtualization deep dive |
 | [Reverse Proxy](../services/reverse-proxy/README.md) | Internal HTTPS routing deep dive |
 | [Cloudflare Tunnel](../services/cloudflare-tunnel/README.md) | Selected public access deep dive |
@@ -112,6 +113,7 @@ Use this page when the README is too high-level and a more complete map of the r
 | [Homelab Guides](guides/README.md) | Public-safe topic guides |
 | [Full Homelab Tour Guide](guides/full-homelab-tour.md) | Broad lab walkthrough |
 | [Homelab DNS and Pi-hole Guide](guides/dns-pihole.md) | Local DNS, filtering, and service names |
+| [Network Privacy and Segmentation Guide](guides/network-privacy-segmentation.md) | Scoped DNS enforcement, directional discovery, and privacy limits |
 | [Proxmox VM Layout Guide](guides/proxmox-vm-layout.md) | Virtualization and VM organization |
 | [Homelab Backups and Restore Testing Guide](guides/backups-restore.md) | Backup strategy, PBS, and restore verification |
 | [Homelab Monitoring with Grafana and Prometheus Guide](guides/monitoring-grafana.md) | Metrics, logs, uptime checks, and dashboards |

@@ -11,7 +11,7 @@ This repo is public-facing homelab documentation. It should teach the design wit
 - SSH private keys or VPN keys
 - Private certificates or certificate authority keys
 - Backup encryption keys
-- Raw pfSense, switch, NAS, or app exports
+- Raw gateway, switch, NAS, or app exports
 - Real public IP addresses
 - Financial records, job application data, or private messages
 
@@ -32,7 +32,7 @@ This repo is public-facing homelab documentation. It should teach the design wit
 
 | Service Type | Recommended Exposure |
 |---|---|
-| pfSense, Proxmox, PBS, NAS | LAN or VPN only |
+| Omada Fusion, Proxmox, PBS, NAS | Management, LAN, or VPN only as appropriate |
 | Pi-hole admin | LAN or VPN only |
 | Grafana, Prometheus, Loki | LAN or VPN only |
 | AWX / Ansible | LAN or VPN only |

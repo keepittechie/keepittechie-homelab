@@ -113,7 +113,7 @@ Tunnel credentials, connector config from the live lab, and access policy detail
 
 | Service Type | Example | Access Recommendation | Why |
 |---|---|---|---|
-| Firewall UI | pfSense | Private / VPN only | Edge admin panels should not be public |
+| Gateway UI | Omada Fusion | Management only | Edge admin panels should not be public |
 | Proxmox UI | Proxmox | Private / VPN only | VM control plane should stay protected |
 | Dashboard | Homelab dashboard | Private or VPN only | Often exposes internal links |
 | Public website | Blog or docs site | Public via tunnel/proxy if hardened | Designed for public visitors |

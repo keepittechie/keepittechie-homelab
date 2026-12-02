@@ -14,9 +14,9 @@ Public examples use sanitized names such as `home.example.com`, `proxy.home.exam
 
 | Role | Example Service Identity | Category | Access Level | Notes |
 |---|---|---|---|---|
-| Firewall / Router | `firewall.home.example.com` | Network | Private | Edge routing, DHCP, firewall policy, and segmentation |
-| Primary DNS | `pihole1.home.example.com` | DNS | Private LAN | Internal DNS, filtering, and local records |
-| Secondary DNS | `pihole2.home.example.com` | DNS | Private LAN | DNS redundancy for maintenance or failure |
+| Omada Fusion gateway | `gateway.home.example.com` | Network | Management Only | Edge routing, DHCP, ordered firewall policy, and segmentation |
+| Primary DNS and Unbound | `pihole1.home.example.com` | DNS | Private LAN | Internal DNS, filtering, local records, and encrypted upstream forwarding |
+| Secondary DNS and Unbound | `pihole2.home.example.com` | DNS | Private LAN | DNS redundancy on a separate virtualization host |
 | Virtualization | `proxmox.home.example.com` | Compute | VPN Only | VM and container host platform |
 | Reverse proxy | `proxy.home.example.com` | Access | Private LAN | Internal HTTPS and service routing |
 | Selected public access | `public.example.com` | Edge access | Limited Public | Public access only for approved services |

@@ -6,9 +6,9 @@ For the first deep-dive reading path, start with [Core Infrastructure](core-infr
 
 | Service | Category | Runs On | Access Level | Backup Priority | Public Repo Notes |
 |---|---|---|---|---|---|
-| pfSense | Network | Firewall appliance or VM | VPN Only | Critical | Document rule philosophy, not raw exports |
-| Pi-hole Primary | DNS | Proxmox VM, example `pontus` | Private LAN | High | Use sanitized records such as `pihole1.home.example.com` |
-| Pi-hole Secondary | DNS | Proxmox VM, example `priapus` | Private LAN | High | Keep paired with the primary resolver |
+| Omada Fusion | Network | Gateway appliance | Management Only | Critical | Document rule philosophy, role boundaries, and recovery path, not raw exports |
+| Pi-hole Primary + Unbound | DNS | Proxmox VM, example `pontus` | Private LAN | High | Use sanitized records and encrypted-upstream concepts only |
+| Pi-hole Secondary + Unbound | DNS | Separate Proxmox host, example `priapus` | Private LAN | High | Keep independent from the primary host |
 | Proxmox | Virtualization | Hypervisor host | VPN Only | Critical | Keep management private and document VM roles |
 | Proxmox Backup Server | Backup | Dedicated host or VM, example `chronos` | VPN Only | Critical | Track retention and restore tests, not datastore secrets |
 | Synology NAS | Storage | Synology DSM appliance | Private LAN | Critical | Document share purpose without private paths |

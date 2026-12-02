@@ -4,15 +4,15 @@ This page tracks public-safe documentation ideas that may be added later. Items 
 
 ## Candidate Details To Add
 
-- [ ] VLAN IDs and network segmentation
-- [ ] Firewall rule examples
+- [x] Public-safe role-based network segmentation without live VLAN IDs
+- [x] Public-safe firewall-order and DNS-enforcement examples
 - [ ] Public service allow-list
 - [ ] Backup retention policies
 - [ ] Restore test evidence
 - [ ] Storage pool layouts
 - [ ] NAS share map
 - [ ] App database paths
-- [ ] Sanitized network diagram
+- [x] Sanitized network diagram
 - [ ] Sanitized backup flow diagram
 - [ ] Screenshots for public-safe dashboards
 

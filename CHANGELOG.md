@@ -8,7 +8,13 @@ This project uses documentation-focused versioning. Releases mark meaningful doc
 
 ### Added
 
+- Public-safe network privacy and segmentation guide covering encrypted DNS, role-based isolation, directional discovery, and ISP visibility limits.
+- Omada Fusion gateway service documentation.
+
 ### Changed
+
+- Updated current network architecture, inventories, catalogs, and diagrams from the legacy pfSense design to Omada Fusion.
+- Documented redundant Pi-hole and local Unbound resolvers with authenticated Quad9 DNS over TLS.
 
 ### Fixed
 

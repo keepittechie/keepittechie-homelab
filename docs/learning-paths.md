@@ -32,9 +32,10 @@ This path explains how the lab routes traffic, hands out network settings, and g
 
 - [Network Design](network.md)
 - [Core Infrastructure](core-infrastructure.md)
+- [Network Privacy and Segmentation](guides/network-privacy-segmentation.md)
 - [Homelab DNS and Pi-hole](guides/dns-pihole.md)
 - [DNS Flow Diagram](../diagrams/dns-flow.md)
-- [pfSense](../services/pfsense/README.md)
+- [Omada Fusion](../services/omada-fusion/README.md)
 - [Pi-hole](../services/pihole/README.md)
 
 ## Learn Virtualization

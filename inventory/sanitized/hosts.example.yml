@@ -7,12 +7,12 @@ site:
   example_subnet: "10.10.0.0/24"
 
 network:
-  firewall:
-    name: pfsense
+  gateway:
+    name: gateway1
     role: firewall_router
-    platform: pfSense
+    platform: Omada_Fusion
     dns:
-      - firewall.home.example.com
+      - gateway.home.example.com
     example_ip: "10.10.0.x"
   switch:
     name: switch1
@@ -28,6 +28,7 @@ dns:
     role: dns_filtering
     platform: Pi-hole
     runtime: Proxmox VM
+    upstream: local_unbound_authenticated_dot
     dns:
       - pontus.home.example.com
       - pihole1.home.example.com
@@ -37,6 +38,7 @@ dns:
     role: dns_redundancy
     platform: Pi-hole
     runtime: Proxmox VM
+    upstream: local_unbound_authenticated_dot
     dns:
       - priapus.home.example.com
       - pihole2.home.example.com

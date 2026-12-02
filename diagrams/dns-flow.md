@@ -1,39 +1,54 @@
 # DNS Flow Diagram
 
-This diagram shows how client devices use pfSense DHCP, Pi-hole, local DNS records, and upstream resolvers in the KeepItTechie homelab.
+This diagram shows the sanitized current path from client DHCP through redundant Pi-hole and local Unbound to authenticated upstream DNS.
 
 ## Diagram
 
 ```mermaid
 flowchart TD
-    Client[Client Device] --> DHCP[pfSense DHCP<br/>hands out DNS servers]
-    DHCP --> Primary[Pi-hole Primary<br/>pihole1.home.example.com]
-    DHCP --> Secondary[Pi-hole Secondary<br/>pihole2.home.example.com]
+    Gateway[Omada Fusion DHCP and scoped DNS policy]
+    Wired[Trusted LAN]
+    Wifi[Trusted WiFi]
+    IoT[IoT]
+    Mgmt[Management recovery path]
+    Primary[Pi-hole Primary]
+    Secondary[Pi-hole Secondary]
+    U1[Local Unbound]
+    U2[Local Unbound]
+    Local[Local DNS records]
+    Filter[Filtering and known DoH policy]
+    Quad9[Quad9 authenticated DNS over TLS]
 
-    Client --> Query[DNS Query]
-    Query --> Primary
-    Query -. fallback .-> Secondary
-
-    Primary --> Local[Local DNS Records<br/>home.example.com]
+    Gateway --> Wired
+    Gateway --> Wifi
+    Gateway --> IoT
+    Gateway --> Mgmt
+    Wired --> Primary
+    Wired -. fallback .-> Secondary
+    Wifi --> Primary
+    Wifi -. redirected or fallback .-> Secondary
+    IoT --> Primary
+    IoT -. redirected or fallback .-> Secondary
+    Mgmt --> Primary
+    Mgmt -. recovery without forced redirect .-> Secondary
+    Primary --> Local
     Secondary --> Local
-    Primary --> Blocklist[Blocked Ad / Tracking Domains]
-    Secondary --> Blocklist
-    Primary --> Upstream[Upstream DNS Resolver]
-    Secondary --> Upstream
-
-    Local --> ServiceNames[Internal Service Names<br/>grafana.home.example.com<br/>proxy.home.example.com]
-    Blocklist --> Blocked[Blocked Response]
-    Upstream --> InternetName[Public Internet Name]
+    Primary --> Filter
+    Secondary --> Filter
+    Primary --> U1
+    Secondary --> U2
+    U1 --> Quad9
+    U2 --> Quad9
 ```
 
 ## How to Read This
 
-Client devices receive DNS settings from pfSense through DHCP. Instead of each device choosing a random public DNS resolver, the clients ask Pi-hole first. Pi-hole can answer local service names, block unwanted domains, or forward normal internet lookups upstream.
+DHCP advertises both local resolvers. Each resolver can answer local names, apply filtering, and independently forward permitted public queries through local Unbound. The encrypted upstream link protects routine DNS contents from passive ISP observation.
 
-Internal DNS helps readers avoid memorizing addresses. A service name such as `grafana.home.example.com` is easier to understand, document, and troubleshoot than a raw host address.
+Ordinary DNS redirection is limited to IoT and trusted WiFi. Management remains the recovery path. Direct encrypted-DNS protocols from client networks are restricted separately, while known DNS-over-HTTPS destinations are filtered at Pi-hole.
 
 ## Public-Safe Notes
 
-- The DNS zone is represented with `home.example.com`, not a live private domain.
-- The diagram does not include full zone files, exact host addresses, DHCP reservations, or private resolver settings.
-- Primary and secondary Pi-hole names are sanitized examples.
+- No live IP addresses, VLAN IDs, client names, credentials, or raw policy expressions are shown.
+- The design does not claim to hide destination IP addresses, timing, duration, or traffic volume from the ISP.
+- Generic HTTPS means unknown or hardcoded-IP DNS-over-HTTPS endpoints cannot be perfectly blocked.

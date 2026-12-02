@@ -27,6 +27,9 @@ Completed foundation work now covers the public-safe base docs, navigation, arch
 - [x] Add a storage and monitoring index page.
 - [x] Add an apps and AI index page.
 - [x] Add deeper pfSense network walkthrough notes with sanitized examples.
+- [x] Mark pfSense as legacy and document the current Omada Fusion gateway.
+- [x] Add the public-safe network privacy and segmentation guide.
+- [x] Document redundant Pi-hole, local Unbound, and authenticated DNS over TLS.
 - [x] Add Pi-hole DNS record examples.
 - [x] Add Proxmox VM role examples.
 - [x] Add PBS backup and restore checklist notes.

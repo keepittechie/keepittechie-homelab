@@ -22,15 +22,12 @@ For a guided reading path, start with the [Viewer Guide](viewer-guide.md). To to
 ```text
 Internet
   |
-Cloudflare Tunnel
-  | selected public services only
+Omada Fusion gateway
   |
-pfSense firewall
-  |
-Internal LAN / lab networks
+Trusted LAN / Servers / IoT / Trusted WiFi / Management
   |
   +-- Proxmox virtualization
-  |   +-- Pi-hole primary and secondary DNS
+  |   +-- Pi-hole primary and secondary DNS with local Unbound
   |   +-- NGINX reverse proxy
   |   +-- Monitoring stack
   |   +-- Media stack
@@ -47,14 +44,14 @@ Internal LAN / lab networks
 
 | Role | Service / Platform | Why It Exists |
 |---|---|---|
-| Firewall and routing | pfSense | Controls traffic, DHCP, VLANs, VPN, and firewall policy |
-| DNS | Pi-hole VMs | Provides ad blocking, local service names, and DNS visibility |
+| Firewall and routing | Omada Fusion | Controls traffic, DHCP, segmentation, and recovery policy |
+| DNS | Pi-hole and local Unbound pair | Provides filtering, local names, redundancy, and encrypted upstream forwarding |
 | Virtualization | Proxmox | Hosts VMs and lab workloads |
 | Shared storage | Synology NAS | Provides stable NAS storage for files, media, and backup targets |
 | Linux storage learning | Rocky Linux ZFS server | Gives hands-on ZFS practice outside the NAS appliance |
 | VM backups | Proxmox Backup Server | Stores deduplicated VM and container backups |
 | Internal routing | NGINX reverse proxy | Gives services clean HTTPS names |
-| Selected public access | Cloudflare Tunnel | Publishes only approved services without broad inbound exposure |
+| Selected public access | Cloudflare Tunnel | Publishes only approved applications without broad inbound exposure |
 | Observability | Grafana, Prometheus, Loki, exporters | Makes health, metrics, and logs visible |
 | Media | Plex, Servarr stack, Tautulli, Tdarr | Handles media streaming, automation, analytics, and transcode workflows |
 | Local AI | GPU server, llama.cpp-compatible endpoint, Open WebUI | Keeps AI experimentation private and Linux-first |

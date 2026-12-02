@@ -8,11 +8,13 @@ This glossary explains common homelab terms used throughout the KeepItTechie hom
 | Self-hosted | Running a service on infrastructure under direct control instead of relying only on a third-party hosted service. |
 | LAN | The local network inside a home or lab. Devices on the LAN usually trust each other more than internet devices. |
 | VLAN | A way to split one physical network into separate logical networks, often used to separate admin devices, servers, IoT, and guests. |
-| Firewall | A policy layer that allows or blocks traffic between networks. In this repo, pfSense is the main firewall. |
+| Firewall | A policy layer that allows or blocks traffic between networks. In this repo, Omada Fusion is the current gateway and firewall. |
 | Router | The device or service that moves traffic between networks, such as LAN, VLANs, VPN, and the internet. |
 | DNS | The system that turns names like `grafana.home.example.com` into network destinations. |
 | DHCP | The service that gives clients network settings automatically, including address, gateway, and DNS servers. |
 | Pi-hole | A DNS resolver that can block unwanted domains and answer local DNS names inside the lab. |
+| Unbound | A validating DNS resolver used locally behind each Pi-hole before encrypted upstream forwarding. |
+| DNS over TLS | An encrypted transport for DNS queries. It protects query contents in transit but does not hide all traffic metadata. |
 | Reverse proxy | A web routing layer that receives requests for friendly service names and forwards them to backend apps. |
 | TLS | The encryption layer behind HTTPS. It helps protect browser-to-service traffic. |
 | Certificate | A file used by TLS to prove a service name and enable encrypted connections. Public docs should never include private keys. |

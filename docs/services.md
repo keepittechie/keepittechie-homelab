@@ -6,9 +6,9 @@ This page maps the homelab services by role and exposure level. Each service als
 
 | Service | Category | Example DNS | Default Exposure | Service Docs |
 |---|---|---|---|---|
-| pfSense | Firewall / router | `firewall.home.example.com` | Private | [pfSense](../services/pfsense/README.md) |
-| Pi-hole primary | DNS | `pihole1.home.example.com` | Private | [Pi-hole](../services/pihole/README.md) |
-| Pi-hole secondary | DNS | `pihole2.home.example.com` | Private | [Pi-hole](../services/pihole/README.md) |
+| Omada Fusion | Firewall / router | `gateway.home.example.com` | Management | [Omada Fusion](../services/omada-fusion/README.md) |
+| Pi-hole primary + Unbound | DNS | `pihole1.home.example.com` | Private | [Pi-hole](../services/pihole/README.md) |
+| Pi-hole secondary + Unbound | DNS | `pihole2.home.example.com` | Private | [Pi-hole](../services/pihole/README.md) |
 | Proxmox | Virtualization | `proxmox.home.example.com` | Private | [Proxmox](../services/proxmox/README.md) |
 | Proxmox Backup Server | Backup | `pbs.home.example.com` | Private | [PBS](../services/proxmox-backup-server/README.md) |
 | Synology NAS | Storage | `nas.home.example.com` | Private | [Synology](../services/synology/README.md) |

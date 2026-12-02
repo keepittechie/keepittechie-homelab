@@ -10,8 +10,8 @@ For visual references, start with the [homelab overview diagram](../diagrams/hom
 
 | Step | Service | Why Start Here |
 |---|---|---|
-| 1 | [pfSense](../services/pfsense/README.md) | Understand routing, firewall policy, DHCP, and network boundaries |
-| 2 | [Pi-hole](../services/pihole/README.md) | Understand internal DNS, local service names, and DNS filtering |
+| 1 | [Omada Fusion](../services/omada-fusion/README.md) | Understand routing, firewall order, DHCP, segmentation, and recovery boundaries |
+| 2 | [Pi-hole](../services/pihole/README.md) | Understand redundant local DNS, filtering, Unbound, and encrypted upstream forwarding |
 | 3 | [Proxmox](../services/proxmox/README.md) and [Proxmox VM Layout Guide](guides/proxmox-vm-layout.md) | Understand where the VMs and containers run |
 | 4 | [Proxmox Backup Server](../services/proxmox-backup-server/README.md) | Understand how VM recovery is planned |
 | 5 | [Reverse Proxy](../services/reverse-proxy/README.md) and [Reverse Proxy Guide](guides/reverse-proxy.md) | Understand internal HTTPS and service identities |
@@ -21,8 +21,8 @@ For visual references, start with the [homelab overview diagram](../diagrams/hom
 
 | Layer | Service | Public-Safe Example | Main Lesson |
 |---|---|---|---|
-| Edge firewall | pfSense | `firewall.home.example.com` | Keep network policy centralized |
-| DNS | Pi-hole primary and secondary | `pihole1.home.example.com`, `pihole2.home.example.com` | Make services readable and keep DNS controlled |
+| Edge gateway | Omada Fusion | `gateway.home.example.com` | Keep routing, DHCP, segmentation, and recovery policy centralized |
+| DNS | Pi-hole primary and secondary with local Unbound | `pihole1.home.example.com`, `pihole2.home.example.com` | Keep local DNS redundant and encrypt routine upstream lookups |
 | Virtualization | Proxmox | `proxmox.home.example.com` | Separate workloads by role |
 | Backup target | Proxmox Backup Server | `pbs.home.example.com` | Backups need restore testing |
 | Internal web routing | NGINX reverse proxy | `proxy.home.example.com` | Clean URLs do not replace access control |
@@ -33,9 +33,9 @@ For visual references, start with the [homelab overview diagram](../diagrams/hom
 ```text
 Client
   |
-Pi-hole DNS
+Pi-hole DNS + local Unbound
   |
-pfSense routing and firewall policy
+Omada Fusion routing and firewall policy
   |
 Proxmox workloads
   |
@@ -46,7 +46,7 @@ When a user opens `grafana.home.example.com`, the basic path is:
 
 1. The client asks Pi-hole for the name.
 2. Pi-hole returns the internal route.
-3. pfSense allows or denies the network path.
+3. Omada Fusion allows or denies the network path.
 4. The reverse proxy routes web traffic to the backend.
 5. Monitoring, backups, and documentation help keep the service maintainable.
 
@@ -72,6 +72,7 @@ Do not document:
 ## Related Docs
 
 - [Storage and Monitoring](storage-monitoring.md)
+- [Network Privacy and Segmentation](guides/network-privacy-segmentation.md)
 - [Apps and AI](apps-and-ai.md)
 - [Homelab Reverse Proxy and Internal HTTPS Guide](guides/reverse-proxy.md)
 - [Proxmox VM Layout Guide](guides/proxmox-vm-layout.md)

@@ -1,8 +1,10 @@
 # pfSense
 
+> **Legacy design reference:** pfSense was the previous edge platform. The current homelab gateway is [Omada Fusion](../omada-fusion/README.md). This page remains as an educational record and should not be read as current inventory.
+
 ## Purpose
 
-pfSense is the edge firewall and router for the homelab. It is the first major control point between the internet, trusted internal devices, lab services, and any network segments such as LAN, server, guest, or IoT networks.
+pfSense can serve as an edge firewall and router. It was the homelab's previous major control point between the internet, trusted internal devices, lab services, and lower-trust networks.
 
 In this repo, pfSense is documented as a design pattern, not as a raw firewall export.
 
@@ -30,7 +32,7 @@ LAN / VLANs
 Pi-hole DNS, Proxmox, storage, monitoring, apps, and clients
 ```
 
-pfSense decides what traffic is allowed between networks. Pi-hole handles filtering and local DNS, Proxmox hosts workloads, and the reverse proxy provides clean web service names, but pfSense is still the policy gate.
+In the legacy design, pfSense decided what traffic was allowed between networks. Pi-hole handled filtering and local DNS, Proxmox hosted workloads, and the reverse proxy provided clean web service names, while pfSense remained the policy gate.
 
 ## Host / Runtime
 

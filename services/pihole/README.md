@@ -2,123 +2,73 @@
 
 ## Purpose
 
-Pi-hole provides DNS filtering, local DNS records, and visibility into what devices are resolving on the network. The lab uses a primary and secondary Pi-hole so DNS remains available during maintenance or failure of one resolver.
+Pi-hole provides local DNS, filtering, and client-policy visibility. The lab runs a primary and secondary resolver on different Proxmox hosts so DNS survives maintenance or failure of one host.
 
-## Why This Matters
+Each Pi-hole sends permitted public lookups to a local Unbound instance. Unbound forwards those queries to Quad9 over authenticated DNS over TLS, keeping routine upstream DNS out of plaintext on the ISP link.
 
-DNS is one of the first services readers should understand in a homelab. Clean DNS lets users reach `grafana.home.example.com` instead of memorizing IP addresses, and DNS filtering gives useful visibility into client behavior.
-
-Pi-hole also makes it easier to teach the difference between:
-
-- A machine hostname.
-- A service identity.
-- A DNS resolver.
-- An upstream DNS provider.
-
-## Where It Fits in the Homelab
+## Where It Fits
 
 ```text
-Client devices
+Gateway DHCP advertises both resolvers
   |
-pfSense DHCP hands out DNS
-  |
-Pi-hole primary and secondary
-  |
-Upstream DNS or firewall-forwarded DNS
+Pi-hole primary or secondary
+  |-- local records
+  |-- blocked domains
+  +-- local Unbound
+        |
+        +-- authenticated DNS over TLS to Quad9
 ```
 
-Pi-hole is not the firewall. It answers DNS questions and filters domains. pfSense still controls routing and firewall policy.
+Pi-hole is not the firewall. The Omada Fusion gateway controls routing, segmentation, DNS redirection, and encrypted-DNS egress policy.
 
-## Host / Runtime
+## Public-Safe Runtime
 
 | Field | Value |
 |---|---|
-| Primary example host | `pontus` |
-| Secondary example host | `priapus` |
-| Runtime | Proxmox VMs |
-| Example DNS | `pihole1.home.example.com`, `pihole2.home.example.com` |
-| Public access | No |
+| Primary example | `pihole1.home.example.com` |
+| Secondary example | `pihole2.home.example.com` |
+| Placement | Separate Proxmox hosts |
+| Upstream path | Local Unbound to authenticated Quad9 DNS over TLS |
+| Public access | None |
 
-## Network / DNS
+## Client Policy
 
-Clients should receive both Pi-hole resolvers through DHCP:
+- DHCP advertises both local resolvers.
+- IoT and trusted WiFi ordinary DNS is redirected to the pair.
+- Trusted LAN and Management retain an explicit recovery path rather than universal forced redirection.
+- Client networks cannot use direct DNS over TLS or DNS over QUIC.
+- Maintained filtering covers known DNS-over-HTTPS endpoints, with the limitation that generic HTTPS cannot be perfectly identified.
 
-```text
-DNS server 1: pihole1.home.example.com
-DNS server 2: pihole2.home.example.com
-```
+This scoped design replaced an earlier universal Pi-hole-only policy that was too disruptive for household clients.
 
-This prevents devices from bypassing the local DNS path. If a device is allowed to use random public DNS, local service names may fail and filtering visibility becomes incomplete.
-
-## Key Responsibilities
+## Responsibilities
 
 - Resolve internal service names.
-- Filter unwanted or known-bad domains.
-- Provide query visibility.
-- Support primary and secondary DNS availability.
-- Help keep service access readable through local aliases.
-- Document local DNS intent in sanitized form.
+- Filter unwanted and known encrypted-DNS destinations.
+- Provide query visibility without publishing live logs.
+- Keep DNS available across virtualization-host maintenance.
+- Forward public queries through local validating resolvers and encrypted transport.
 
-## Example Public-Safe Configuration
+## Backup and Restore
 
-Sanitized local DNS examples:
-
-| DNS Name | Points To | Purpose | Public Notes |
-|---|---|---|---|
-| `pihole1.home.example.com` | Primary DNS VM | Main resolver | Safe example only |
-| `pihole2.home.example.com` | Secondary DNS VM | Backup resolver | Safe example only |
-| `proxy.home.example.com` | Reverse proxy | Internal HTTPS routing | Do not publish live records |
-| `grafana.home.example.com` | Reverse proxy | Monitoring dashboard | Keep dashboard private |
-| `proxmox.home.example.com` | Proxmox host | Hypervisor UI | VPN or trusted LAN only |
-| `pbs.home.example.com` | Backup server | VM backup target | Private infrastructure |
-
-Example DHCP DNS handoff:
-
-```text
-pfSense DHCP options
-  -> primary DNS: pihole1.home.example.com
-  -> secondary DNS: pihole2.home.example.com
-```
-
-## Backup and Restore Notes
-
-- Export Pi-hole settings after changing blocklists, allowlists, or local records.
+- Export Pi-hole settings after meaningful blocklist, allowlist, or local-record changes.
 - Keep real exports private.
-- Document important local DNS names in sanitized form.
-- Restore both resolvers from the intended baseline.
-- Verify that DHCP still hands out both resolvers after restore.
+- Test each resolver independently before changing the other.
+- Verify DHCP still advertises both resolvers after restore.
+- Verify local names, blocked names, DNSSEC behavior, and encrypted upstream connectivity.
 
 ## Security Notes
 
-- Do not expose Pi-hole admin pages publicly.
-- Keep admin authentication enabled.
-- Do not publish the full live local DNS zone.
-- Keep dashboard API keys and widget credentials out of Git.
-- Review screenshots for private domains and client names.
+- Never expose the Pi-hole administration interface publicly.
+- Keep authentication enabled.
+- Keep live query logs, client names, local zones, API keys, and upstream credentials private.
+- DNS filtering complements firewall segmentation; it does not replace it.
+- Encrypted DNS hides routine query contents from the ISP, not destination IPs or traffic metadata.
 
-## Common Mistakes to Avoid
+## Related Docs
 
-- Giving clients only one DNS resolver.
-- Letting clients bypass Pi-hole with public DNS.
-- Putting every service directly on an IP instead of using aliases.
-- Publishing a raw local DNS export.
-- Forgetting that DNS failure can make working services look broken.
-
-## What Readers Can Learn
-
-- Why local DNS is a quality-of-life upgrade.
-- Why primary and secondary DNS matter.
-- How DNS aliases make reverse proxying easier.
-- How to document DNS publicly without leaking the real zone.
-
-## Related Sanitized Examples
-
-- [Pi-hole local DNS CSV](../../examples/pihole/local-dns-records.example.csv)
-- [Pi-hole example notes](../../examples/pihole/README.md)
-- [DNS flow diagram](../../diagrams/dns-flow.md)
-
-## Future Improvements
-
-- Add a sanitized Pi-hole restore walkthrough.
-- Add a primary/secondary sync note if a sync tool is used.
-- Add a DNS troubleshooting checklist.
+- [DNS Flow](../../diagrams/dns-flow.md)
+- [Homelab DNS and Pi-hole](../../docs/guides/dns-pihole.md)
+- [Network Privacy and Segmentation](../../docs/guides/network-privacy-segmentation.md)
+- [Omada Fusion](../omada-fusion/README.md)
+- [Sanitized local DNS CSV](../../examples/pihole/local-dns-records.example.csv)

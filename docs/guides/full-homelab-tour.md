@@ -39,7 +39,7 @@ A full repo tour shows how the network, DNS, virtualization, storage, backups, m
 
 1. Start with what this repo is and is not: a public-safe learning map, not a private config dump.
 2. Follow the high-level diagram to see the whole lab before opening individual service docs.
-3. Read the network and DNS sections to understand pfSense, Pi-hole, service names, and why internal DNS matters.
+3. Read the network and DNS sections to understand Omada Fusion, Pi-hole, Unbound, service names, and why internal DNS matters.
 4. Use the virtualization section to see how Proxmox groups workloads by role.
 5. Study storage and backups to connect NAS storage, ZFS learning, Proxmox Backup Server, and restore testing.
 6. Review monitoring to understand Grafana, Prometheus, exporters, Loki, logs, and service checks.

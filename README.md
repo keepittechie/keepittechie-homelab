@@ -7,7 +7,7 @@
 
 This repo is the public-safe tour map for the KeepItTechie homelab. It shows how the lab is put together, why each layer exists, and what readers can learn from running real Linux and open source services at home.
 
-Think of it as a teaching repo, not a config dump. The docs explain the patterns behind pfSense, Pi-hole, Proxmox, storage, backups, monitoring, media workflows, local AI, dashboards, and automation without exposing private infrastructure details.
+Think of it as a teaching repo, not a config dump. The docs explain the patterns behind Omada Fusion, Pi-hole, Proxmox, storage, backups, monitoring, media workflows, local AI, dashboards, and automation without exposing private infrastructure details.
 
 Current documentation baseline: [v0.1.0](docs/releases/v0.1.0.md). See the [changelog](CHANGELOG.md) for release history.
 
@@ -34,7 +34,7 @@ The lab is easier to understand when it is broken into roles instead of treated 
 
 | Area | Main Docs | Service Docs |
 |---|---|---|
-| Network | [Core Infrastructure](docs/core-infrastructure.md), [Network Design](docs/network.md) | [pfSense](services/pfsense/README.md), [Pi-hole](services/pihole/README.md), [Reverse Proxy](services/reverse-proxy/README.md), [Cloudflare Tunnel](services/cloudflare-tunnel/README.md) |
+| Network | [Core Infrastructure](docs/core-infrastructure.md), [Network Design](docs/network.md), [Network Privacy and Segmentation](docs/guides/network-privacy-segmentation.md) | [Omada Fusion](services/omada-fusion/README.md), [Pi-hole](services/pihole/README.md), [Reverse Proxy](services/reverse-proxy/README.md), [Cloudflare Tunnel](services/cloudflare-tunnel/README.md) |
 | Virtualization | [Core Infrastructure](docs/core-infrastructure.md), [Hardware](docs/hardware.md), [Public-Safe Inventory](docs/inventory-public.md), [Service Matrix](docs/service-matrix.md) | [Proxmox](services/proxmox/README.md) |
 | Storage and backups | [Storage and Monitoring](docs/storage-monitoring.md), [Storage and Backups](docs/storage-and-backups.md) | [Synology](services/synology/README.md), [ZFS Storage](services/zfs-storage/README.md), [Proxmox Backup Server](services/proxmox-backup-server/README.md) |
 | Observability | [Storage and Monitoring](docs/storage-monitoring.md), [Service Matrix](docs/service-matrix.md) | [Monitoring](services/monitoring/README.md) |
@@ -68,10 +68,10 @@ At a high level, the flow is:
 
 ```text
 Internet
-  -> Cloudflare Tunnel / VPN
-  -> pfSense
-  -> LAN / VLANs
-  -> Pi-hole DNS
+  -> Omada Fusion gateway
+  -> Trusted LAN / Servers / IoT / WiFi / Management
+  -> Pi-hole + local Unbound
+  -> authenticated DNS over TLS to Quad9
   -> Proxmox workloads
   -> Storage, monitoring, media, local AI, personal apps, and automation
 ```
@@ -83,7 +83,7 @@ All names and networks in public examples use sanitized values such as `home.exa
 | Diagram | Use It To Understand |
 |---|---|
 | [Homelab Overview](diagrams/homelab-overview.md) | The full sanitized architecture |
-| [DNS Flow](diagrams/dns-flow.md) | pfSense DHCP, Pi-hole, local records, and upstream DNS |
+| [DNS Flow](diagrams/dns-flow.md) | Gateway DHCP and scoped DNS redirection, Pi-hole, local Unbound, and authenticated Quad9 forwarding |
 | [Backup Flow](diagrams/backup-flow.md) | VM backups, app data, ZFS snapshots, and restore testing |
 | [Reverse Proxy Flow](diagrams/reverse-proxy-flow.md) | Internal HTTPS and selected public access |
 | [Local AI Flow](diagrams/local-ai-flow.md) | Open WebUI, local API endpoint, llama.cpp, model storage, and GPU runtime |
@@ -123,6 +123,7 @@ Use these pages when you want a guided path through the repo instead of browsing
 - [Replication Quickstart](docs/replication-quickstart.md)
 - [Full Homelab Tour Guide](docs/guides/full-homelab-tour.md)
 - [Homelab DNS and Pi-hole Guide](docs/guides/dns-pihole.md)
+- [Network Privacy and Segmentation Guide](docs/guides/network-privacy-segmentation.md)
 - [Proxmox VM Layout Guide](docs/guides/proxmox-vm-layout.md)
 - [Homelab Backups and Restore Testing Guide](docs/guides/backups-restore.md)
 - [Homelab Monitoring with Grafana and Prometheus Guide](docs/guides/monitoring-grafana.md)
@@ -130,7 +131,7 @@ Use these pages when you want a guided path through the repo instead of browsing
 - [Local AI on Linux Guide](docs/guides/local-ai.md)
 - [Content Map](docs/content-map.md)
 
-Core guide topics include the full homelab tour, pfSense, Pi-hole, Proxmox, Proxmox Backup Server, Synology vs ZFS, reverse proxying, Cloudflare Tunnel, Grafana monitoring, local AI, dashboards, AWX, and local-first personal apps.
+Core guide topics include the full homelab tour, Omada Fusion, Pi-hole and Unbound, privacy-aware segmentation, Proxmox, Proxmox Backup Server, Synology vs ZFS, reverse proxying, Cloudflare Tunnel, monitoring, local AI, dashboards, AWX, and local-first personal apps.
 
 ## Security First
 
@@ -140,7 +141,7 @@ This repo should never contain:
 - API keys, service account credentials, or tunnel credentials
 - SSH private keys, VPN keys, or backup encryption keys
 - Private certificates or certificate authority keys
-- Full pfSense, switch, NAS, or app exports with secrets
+- Full gateway, switch, NAS, or app exports with secrets
 - Real public IP addresses
 - Raw `.env` files
 - Financial data, job application data, private messages, or personal records

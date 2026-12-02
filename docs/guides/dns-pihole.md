@@ -6,7 +6,7 @@ This guide explains how DNS, Pi-hole, and local service names fit into a homelab
 
 This guide shows why DNS makes a homelab easier to use. Instead of memorizing raw addresses, readers can use readable service names such as `grafana.home.example.com`, `proxy.home.example.com`, and `nas.home.example.com`.
 
-For beginners, the key idea is simple: DNS is the phone book for the lab. Pi-hole can answer local names, filter unwanted domains, and forward everything else upstream.
+For beginners, the key idea is simple: DNS is the phone book for the lab. Pi-hole answers local names, filters unwanted domains, and sends permitted public lookups through local Unbound and authenticated DNS over TLS.
 
 ## What Readers Will Learn
 
@@ -14,6 +14,8 @@ For beginners, the key idea is simple: DNS is the phone book for the lab. Pi-hol
 - Why local DNS matters in a homelab.
 - What Pi-hole does besides ad blocking.
 - Why a primary and secondary DNS setup is useful.
+- Why the resolvers run on different virtualization hosts.
+- How local Unbound and encrypted upstream DNS protect routine queries.
 - How DHCP can hand DNS servers to client devices.
 - Why internal service names are easier than raw IP addresses.
 - What DNS details should stay out of public repos.
@@ -35,7 +37,7 @@ DNS also makes the lab easier to explain. Readers can understand what a service 
 
 ## Where Pi-hole Fits
 
-Pi-hole sits in the DNS layer. In this lab pattern, clients ask Pi-hole for DNS answers. Pi-hole answers local records when it knows them, blocks known ad or tracker domains when configured to do so, and forwards other requests to an upstream resolver.
+Pi-hole sits in the DNS layer. Clients ask either local resolver for answers. Pi-hole returns local records, blocks configured domains, and sends other requests to a local Unbound instance. Unbound forwards permitted public queries to Quad9 over authenticated DNS over TLS.
 
 Pi-hole can provide:
 
@@ -60,7 +62,7 @@ pihole2.home.example.com
 
 If the primary resolver is down, clients can still ask the secondary resolver. This does not replace backups or monitoring, but it does reduce the chance that a single DNS VM breaks access to the whole lab.
 
-Both resolvers should be documented, backed up, and kept private.
+The resolvers run on separate Proxmox hosts. Both should be documented, backed up, tested independently, and kept private.
 
 ## Local DNS Records
 
@@ -73,17 +75,18 @@ Keeping those separate makes services easier to move later. Public docs use sani
 
 ## DHCP and DNS Handoff
 
-At a high level, pfSense or another router can hand DNS settings to client devices through DHCP:
+At a high level, the gateway hands both resolver addresses to clients through DHCP:
 
 ```text
 Client joins network
   -> DHCP provides network settings
   -> DHCP includes Pi-hole DNS servers
   -> Client asks Pi-hole for names
-  -> Pi-hole answers local records or forwards upstream
+  -> Pi-hole answers local records or filters the request
+  -> local Unbound forwards permitted public queries over authenticated TLS
 ```
 
-This keeps clients pointed at the intended DNS path. If clients are pointed at random public DNS servers, local names may fail and DNS filtering visibility becomes incomplete.
+IoT and trusted WiFi clients also have ordinary DNS redirected to the approved pair. Direct DNS over TLS and DNS over QUIC are blocked from client networks, while known DNS-over-HTTPS endpoints are filtered. Management remains the recovery path instead of applying a disruptive universal redirect.
 
 ## Public-Safe Examples
 
@@ -125,7 +128,7 @@ This table avoids exact addresses. For a CSV-style teaching template, see the [s
 - Pi-hole API tokens.
 - Admin screenshots.
 - Raw exports.
-- Upstream provider choices if private.
+- Upstream authentication details.
 - Private DHCP scopes.
 
 ## Commands and Examples
@@ -159,6 +162,7 @@ Related safe examples:
 - [DNS Flow](../../diagrams/dns-flow.md)
 - [Pi-hole Example](../../examples/pihole/README.md)
 - [Pi-hole](../../services/pihole/README.md)
-- [pfSense](../../services/pfsense/README.md)
+- [Omada Fusion](../../services/omada-fusion/README.md)
+- [Network Privacy and Segmentation](network-privacy-segmentation.md)
 - [Glossary](../glossary.md)
 - [Pre-Publish Review](../pre-publish-review.md)

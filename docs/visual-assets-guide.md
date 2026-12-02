@@ -25,7 +25,7 @@ The tradeoff is risk. Images can leak private details that are easy to miss in a
 | Visual Type | Why It Is Risky |
 |---|---|
 | Real Grafana dashboards | Can expose hostnames, URLs, service names, and operational state |
-| pfSense firewall pages | Can reveal rules, networks, aliases, and edge policy |
+| Gateway firewall pages | Can reveal rules, networks, aliases, and edge policy |
 | Pi-hole admin pages | Can expose local DNS records, query logs, and clients |
 | Proxmox VM lists | Can reveal hostnames, VM roles, IDs, and resource layout |
 | Cloudflare Tunnel pages | Can expose routes, tunnel details, and account context |

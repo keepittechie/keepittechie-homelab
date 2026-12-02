@@ -21,7 +21,7 @@ homelab
 self-hosted
 linux
 proxmox
-pfsense
+omada-fusion
 pihole
 nginx
 grafana
